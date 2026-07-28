@@ -2,7 +2,7 @@
 
 [![skills.sh installs](https://skills.sh/b/blader/humanizer)](https://skills.sh/blader/humanizer)
 
-A portable agent skill that removes signs of AI-generated writing from text, making it sound more natural and human. It is plain Markdown, so it can run in any harness that supports skill-style instructions.
+A portable agent skill that rewrites AI-generated text into natural, human writing. It is built for long-form marketing content (blog posts, landing pages, product pages, and emails), where the rewrite has to stay persuasive and keep ranking, not just sound neutral. It still handles reference and technical text, where plain, neutral prose is the goal. Plain Markdown, so it runs in any harness that supports skill-style instructions.
 
 ## Installation
 
@@ -100,11 +100,14 @@ The skill will analyze your sentence rhythm, word choices, and quirks, then appl
 
 ## Overview
 
-Based on [Wikipedia's "Signs of AI writing"](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing) guide, maintained by WikiProject AI Cleanup. This comprehensive guide comes from observations of thousands of instances of AI-generated text.
+Humanizer detects and rewrites the tells of AI-generated writing. It works in two modes depending on what you point it at:
 
-The skill also includes a final "obviously AI generated" audit pass and a second rewrite, to catch lingering AI-isms in the first draft.
+- **Marketing mode** (blog posts, landing pages, product pages, emails): keep the copy persuasive, scannable, and search-optimized while cutting the AI tells. Nine patterns switch from "delete" to "make it concrete and keep the sell," and a dedicated SEO/structure pass preserves the target keyword, heading hierarchy, links, images, and the call to action.
+- **Reference mode** (docs, wikis, technical, legal): neutral, plain, and factual is the goal, so every pattern applies at full strength.
 
-Rewrites follow a no-fabrication rule: they never add facts, names, dates, or citations that aren't in the source text. Specificity has to come from the source or the author, not from the rewrite.
+The pattern catalog is based on [Wikipedia's "Signs of AI writing"](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing) guide, maintained by WikiProject AI Cleanup, drawn from thousands of observed instances of AI-generated text.
+
+The skill runs a final "obviously AI generated" audit pass and a second rewrite to catch lingering AI-isms in the first draft. It also follows a no-fabrication rule: it never adds facts, names, numbers, dates, or citations that aren't in the source text; specificity has to come from the source or the author. In marketing content that extends to invented stats, testimonials, customers, and logos.
 
 ### Key Insight from Wikipedia
 
