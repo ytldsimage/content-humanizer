@@ -47,7 +47,7 @@ The skill is then invoked as `/humanizer:humanizer`.
 
 ### Manual
 
-Any agent harness can use the skill directly because the runtime artifact is `SKILL.md`. Install it wherever your harness expects skill directories, or copy `SKILL.md` into an existing skill folder.
+Any agent harness that can load Markdown skill instructions can use the skill directly. The entry point is `SKILL.md`, which loads its detail on demand from the `references/` directory, so ship the whole skill directory together (not `SKILL.md` alone). Install it wherever your harness expects skill directories.
 
 For example:
 
@@ -55,11 +55,11 @@ For example:
 git clone https://github.com/blader/humanizer.git /path/to/your/skills/humanizer
 ```
 
-Or, if you already have this repo cloned:
+Or, if you already have this repo cloned, copy `SKILL.md` and its `references/` folder into the skill directory:
 
 ```bash
 mkdir -p /path/to/your/skills/humanizer
-cp SKILL.md /path/to/your/skills/humanizer/
+cp -R SKILL.md references /path/to/your/skills/humanizer/
 ```
 
 ## Usage
@@ -116,19 +116,19 @@ Rewrites follow a no-fabrication rule: they never add facts, names, dates, or ci
 
 | # | Pattern | Before | After |
 |---|---------|--------|-------|
-| 1 | **Significance inflation** | "marking a pivotal moment in the evolution of..." | "was established in 1989 as part of a wider decentralization" |
-| 2 | **Notability name-dropping** | "cited in NYT, BBC, FT, and The Hindu" | Trim the list; keep only sourced context |
-| 3 | **Superficial -ing analyses** | "symbolizing... reflecting... showcasing..." | Remove, or keep only what the source supports |
-| 4 | **Promotional language** | "nestled within the breathtaking region" | "is a town in the Gonder region" |
-| 5 | **Vague attributions** | "Experts believe it plays a crucial role" | Name a real source or cut the claim |
-| 6 | **Formulaic challenges** | "Despite challenges... continues to thrive" | Keep the sourced facts; cut the boosterism |
+| 1 | **Significance inflation** | "marked a pivotal moment in how modern teams work with data" | "We launched the dashboard in 2021" |
+| 2 | **Notability / social proof** | "featured in TechCrunch, Forbes, Wired, and dozens of outlets" | Keep the real, specific proof; cut the vague pile-on |
+| 3 | **Superficial -ing analyses** | "ensuring a smooth experience, fostering engagement, reflecting our commitment" | "walks new users through each step of setup" |
+| 4 | **Promotional language** | "a vibrant, all-in-one platform with a breathtaking experience" | "Acme is a project management platform" |
+| 5 | **Vague attributions** | "Experts agree AI is reshaping support" | Name a real source or cut the claim |
+| 6 | **Formulaic challenges** | "Despite challenges... well-positioned to keep thriving" | Keep the real facts; cut the boosterism |
 
 ### Language Patterns
 
 | # | Pattern | Before | After |
 |---|---------|--------|-------|
-| 7 | **AI vocabulary** | "Actually... additionally... testament... landscape... showcasing" | "also... remain common" |
-| 8 | **Copula avoidance** | "serves as... features... boasts" | "is... has" |
+| 7 | **AI vocabulary** | "leverages a robust, intricate architecture... vibrant ecosystem" | "built for performance and relies on automation" |
+| 8 | **Copula avoidance** | "serves as... boasts... features integrations" | "is... has... integrates with" |
 | 9 | **Negative parallelisms / tailing negations** | "It's not just X, it's Y", "..., no guessing" | State the point directly |
 | 10 | **Rule of three** | "innovation, inspiration, and insights" | Use natural number of items |
 | 11 | **Synonym cycling** | "protagonist... main character... central figure... hero" | "protagonist" (repeat when clearest) |
@@ -172,33 +172,33 @@ Rewrites follow a no-fabrication rule: they never add facts, names, dates, or ci
 
 ## Full Example
 
-*(Illustration note: the rewrite below adds specifics, like the month and the neighborhoods, that stand in for details the author would supply. In a real session those come from the user; the skill asks rather than invents.)*
+*(Illustration note: the rewrite keeps the piece persuasive and on topic while cutting the AI tells. It invents no statistics, customers, or results; where the original leaned on a vague "studies show," the rewrite drops the fake citation instead of inventing a real one.)*
 
 **Before (AI-sounding):**
-> I recently spent five unforgettable days in Lisbon, and let me tell you — this city completely stole my heart. From the moment I arrived, I knew I was somewhere truly special.
+> In today's fast-paced digital landscape, email marketing has become more crucial than ever for businesses looking to thrive. With inboxes more crowded than ever, standing out is no longer optional — it's essential.
 >
-> Nestled along the banks of the Tagus River, Lisbon stands as a vibrant testament to Portugal's enduring spirit, where rich history and modern energy intertwine at every turn. Yes, the famous hills are challenging — my legs certainly felt it! — but every climb rewards you with breathtaking, panoramic views that make it all worthwhile.
+> That's where segmentation comes in. By leveraging the power of data-driven segmentation, businesses can unlock unprecedented levels of engagement and drive meaningful results. Whether you're a scrappy startup or an established enterprise, segmentation is the key to transforming your email strategy.
 >
-> No trip would be complete without riding the iconic Tram 28, winding through the city's most historic neighborhoods. And the food? Simply divine. The original pastéis de nata at Pastéis de Belém are a beloved national treasure, and savoring one still warm was a moment I will never forget.
+> In this post, we'll dive into everything you need to know about email segmentation. From the basics to advanced strategies, we've got you covered. Let's get started!
 >
-> But what truly makes Lisbon special isn't just the sights — it's the feeling. Wander a few steps off the main squares and you'll discover a quieter, more authentic side: sun-drenched alleys, charming tiled facades, and friendly locals going about their daily lives, inviting you to slow down and savor every moment.
+> ## Why Segmentation Matters
 >
-> Of course, the must-see São Jorge Castle offers stunning views over the rooftops below. The queues can be long, but the experience is absolutely worth it for any history buff or curious traveler.
+> Segmentation matters. It's one of the most powerful tools in your marketing arsenal.
 >
-> Would I go back? Absolutely. Lisbon isn't just a place to visit — it's a place to fall in love with, again and again. If you're dreaming of your next getaway, this is one destination that promises memories to last a lifetime. ✨
+> At its core, segmentation is about delivering the right message to the right person at the right time. Studies show that segmented campaigns boost engagement, improve conversions, and foster lasting customer relationships. The benefits are clear: higher open rates, better click-through rates, and increased revenue.
 
 **After (Humanized):**
-> I spent five days in Lisbon last October and still have mixed feelings about it. Beautiful, yes. Also harder on the knees than anyone warned me.
+> Most email lists get treated like one big group. You write one message, send it to everyone, and hope it lands. It usually doesn't.
 >
-> The hills are the whole story and somehow never make the brochures. My hotel was up in Alfama, which photographs beautifully and translates, in practice, to climbing what felt like a six-story staircase every time I wanted coffee. By the second day my calves had opinions. I started planning each walk around which way was downhill, which is a strange way to see a city but probably an honest one.
+> Segmentation is the fix, and it's simpler than it sounds. Instead of emailing your whole list the same thing, you split it into smaller groups based on what people actually do: what they bought, what they clicked, how long since they last opened anything. Then each group gets a message that fits.
 >
-> Everyone says to ride Tram 28, so I did, wedged against a stranger's backpack for forty minutes while three tour groups filmed the same corner. I would walk the route next time, or go before breakfast. The custard tarts, though, earn the fuss. I had one at a plain little place in Graça, still warm, and for about thirty seconds I understood why people build trips around pastry.
+> This post covers how to set that up, starting with the segments worth building first.
 >
-> What I did not expect was how quiet the city gets away from the main squares. Two blocks uphill from any plaza it turns into laundry lines, chipped tile, open windows, and old men watching football with the sound turned up. That is the Lisbon I keep thinking about, not the castle.
+> ## Why segmentation is worth the effort
 >
-> The castle is fine. The view is great, the queue is long, and I spent more time shuffling toward the entrance than looking at anything once I got inside. If I had only two days, I would trade it for an afternoon of getting lost.
+> A generic email asks everyone to care about the same thing at the same moment. Most won't. Someone who bought last week doesn't need the "come back" offer you're sending to people who haven't opened anything in six months.
 >
-> I would go back, but in spring and with better shoes. Lisbon does not bend over backward to make things easy for you. I think I liked that, even when my legs disagreed.
+> When the message matches where the reader actually is, more of them open it, more click, and fewer unsubscribe. You're not sending more email. You're sending email that's harder to ignore.
 
 ## References
 
@@ -207,6 +207,8 @@ Rewrites follow a no-fabrication rule: they never add facts, names, dates, or ci
 
 ## Version History
 
+- **2.11.0** - Restructured into progressive disclosure. `SKILL.md` is now a lean always-loaded router (task, content-type routing, invocation modes, process, and a reference map); the detail moved into `references/patterns.md` (the 33-pattern catalog), `references/seo-preservation.md`, `references/voice.md`, and `references/detection.md`, which are read on demand. The package validator now enforces per-file line budgets and checks that every reference file exists and is wired into `SKILL.md`. Behavior and the 33 patterns are unchanged; the whole skill directory (including `references/`) must now ship together.
+- **2.10.0** - Added long-form marketing awareness. A new "Content Types" section distinguishes reference/technical text (neutral is correct) from marketing content (blog posts, landing pages), and nine patterns (#1, #2, #4, #10, #15, #16, #17, #18, #25) now carry "In marketing copy" carve-outs that switch them from "delete" to "make it concrete and keep the sell." Added marketing false-positive guards (persuasive tone, brand-style title case, real social proof, keywords and heading structure) and tightened the no-fabrication rule for marketing claims (stats, testimonials, customers, logos, counts, capabilities). Swapped the content-pattern examples (#1-8) and the full worked example from encyclopedic topics (towns, rivers, cuisine) to marketing content (SaaS blogs and landing pages), keeping the rewrites fabrication-free. Added an SEO and structure-preservation module (target keyword placement, heading hierarchy, links, images and alt text, snippet/FAQ structure, meta and frontmatter, CTA, and topical depth) so humanizing marketing content doesn't strip what makes it rank. No change to the 33 patterns.
 - **2.9.1** - Improved distribution and portability: removed nonportable frontmatter and tool preapprovals, made global installation the documented default, added package validation, and removed the duplicated long-form example from the runtime prompt. No change to the 33 patterns.
 - **2.9.0** - Added a no-fabrication rule: rewrites may not invent facts, names, dates, or citations not present in the source, and every example that modeled invented specifics was re-cut to use only source information (fixes #187). Replaced paragraph-count parity with an information-over-shape rule, made a user's voice sample outrank the em dash ban, and added invocation modes (pasted text / file / embedded). No change to the 33 patterns.
 - **2.8.3** - Moved the skill version from the unsupported top-level frontmatter key to `metadata.version` for Agent Skills and Claude compatibility. No change to the 33 patterns.

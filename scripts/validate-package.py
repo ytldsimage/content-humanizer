@@ -13,6 +13,23 @@ SKILL = (ROOT / "SKILL.md").read_text()
 README = (ROOT / "README.md").read_text()
 PLUGIN = json.loads((ROOT / ".claude-plugin" / "plugin.json").read_text())
 
+# Progressive-disclosure reference files loaded on demand by SKILL.md.
+REFERENCES = {
+    "references/patterns.md": "the full 33-pattern catalog",
+    "references/seo-preservation.md": "SEO and structure preservation",
+    "references/voice.md": "voice calibration and personality",
+    "references/detection.md": "false positives and human-writing signs",
+}
+
+# Per-file line budgets keep the always-loaded core lean and reference files portable.
+LINE_BUDGETS = {
+    "SKILL.md": 200,
+    "references/patterns.md": 400,
+    "references/seo-preservation.md": 200,
+    "references/voice.md": 200,
+    "references/detection.md": 200,
+}
+
 
 def require(match: re.Match[str] | None, message: str) -> re.Match[str]:
     if match is None:
@@ -42,20 +59,26 @@ versions = {skill_version, readme_version, str(PLUGIN.get("version", ""))}
 if len(versions) != 1:
     raise SystemExit(f"Version mismatch: {sorted(versions)}")
 
-pattern_numbers = [
-    int(number)
-    for number in re.findall(r"(?m)^### ([0-9]+)\. ", SKILL)
-]
-if pattern_numbers != list(range(1, 34)):
-    raise SystemExit(f"Expected patterns 1-33, found {pattern_numbers}")
+# Every reference file must exist and be wired into SKILL.md's reference map.
+for relpath in REFERENCES:
+    if not (ROOT / relpath).exists():
+        raise SystemExit(f"Missing reference file: {relpath}")
+    if relpath not in SKILL:
+        raise SystemExit(f"SKILL.md does not reference {relpath}")
 
-readme_numbers = {
-    int(number) for number in re.findall(r"(?m)^\| ([0-9]+) \|", README)
-}
+# The numbered pattern catalog now lives in references/patterns.md.
+patterns = (ROOT / "references" / "patterns.md").read_text()
+pattern_numbers = [int(number) for number in re.findall(r"(?m)^### ([0-9]+)\. ", patterns)]
+if pattern_numbers != list(range(1, 34)):
+    raise SystemExit(f"Expected patterns 1-33 in references/patterns.md, found {pattern_numbers}")
+
+readme_numbers = {int(number) for number in re.findall(r"(?m)^\| ([0-9]+) \|", README)}
 if readme_numbers != set(range(1, 34)):
     raise SystemExit("README pattern table must contain patterns 1-33")
 
-if len(SKILL.splitlines()) > 500:
-    raise SystemExit("SKILL.md exceeds the 500-line portability budget")
+for relpath, budget in LINE_BUDGETS.items():
+    lines = len((ROOT / relpath).read_text().splitlines())
+    if lines > budget:
+        raise SystemExit(f"{relpath} has {lines} lines, over its {budget}-line budget")
 
 print(f"Humanizer package v{skill_version} is valid")
