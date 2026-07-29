@@ -4,6 +4,8 @@
 
 A portable agent skill that rewrites AI-generated text into natural, human writing. It is built for long-form marketing content (blog posts, landing pages, product pages, and SOPs, where the rewrite has to stay persuasive and keep ranking, not just sound neutral. It still handles reference and technical text, where plain, neutral prose is the goal. Plain Markdown, so it runs in any harness that supports skill-style instructions.
 
+This is the exact humanizer skill framework used in our blog post generation agentic framework. 
+
 ## Installation
 
 ### Skills CLI
