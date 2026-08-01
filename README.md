@@ -11,7 +11,7 @@ This is the exact humanizer skill framework used in our blog post generation age
 Install globally with the cross-agent skills CLI so Humanizer is available in every project:
 
 ```bash
-npx skills add blader/humanizer --global
+npx skills add Matt-Payne/content-humanizer --global
 ```
 
 Update an existing install:
@@ -23,13 +23,13 @@ npx skills update humanizer --global
 To install globally into every supported agent harness:
 
 ```bash
-npx skills add blader/humanizer --global --agent '*'
+npx skills add Matt-Payne/content-humanizer --global --agent '*'
 ```
 
 To target one configured harness, pass its agent name:
 
 ```bash
-npx skills add blader/humanizer --global --agent <agent-name>
+npx skills add Matt-Payne/content-humanizer --global --agent <agent-name>
 ```
 
 Omit `--global` for a project-local install that can be committed and shared with collaborators. Start a new agent session or reload skills after installation.
@@ -39,7 +39,7 @@ Omit `--global` for a project-local install that can be committed and shared wit
 Claude Code users can also install Humanizer as a plugin:
 
 ```
-/plugin marketplace add blader/humanizer
+/plugin marketplace add Matt-Payne/content-humanizer
 /plugin install humanizer@humanizer
 ```
 
@@ -52,7 +52,7 @@ Any agent harness that can load Markdown skill instructions can use the skill di
 For example:
 
 ```bash
-git clone https://github.com/blader/humanizer.git /path/to/your/skills/humanizer
+git clone https://github.com/Matt-Payne/content-humanizer.git /path/to/your/skills/humanizer
 ```
 
 Or, if you already have this repo cloned, copy `SKILL.md` and its `references/` folder into the skill directory:
