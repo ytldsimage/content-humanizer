@@ -13,6 +13,7 @@ A portable agent skill implemented entirely as Markdown, organized for progressi
 - `references/seo-preservation.md` — SEO/structure constraints for marketing mode.
 - `references/voice.md` — voice calibration and the personality guidance.
 - `references/detection.md` — false positives to avoid flagging and signs of human writing to preserve.
+- `references/examples.md` — standalone worked before/after examples of real rewrites (original → preferred revision), carrying brand-specific positioning.
 - `README.md` — for humans: installation, usage, a summary table of the patterns, and a version history.
 - `.claude-plugin/plugin.json` — optional Claude Code plugin manifest.
 - `.claude-plugin/marketplace.json` — optional single-repo marketplace entry so `/plugin marketplace add blader/humanizer` works.

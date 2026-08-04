@@ -19,6 +19,7 @@ REFERENCES = {
     "references/seo-preservation.md": "SEO and structure preservation",
     "references/voice.md": "voice calibration and personality",
     "references/detection.md": "false positives and human-writing signs",
+    "references/examples.md": "standalone before/after rewrite examples",
 }
 
 # Per-file line budgets keep the always-loaded core lean and reference files portable.
@@ -28,6 +29,7 @@ LINE_BUDGETS = {
     "references/seo-preservation.md": 200,
     "references/voice.md": 200,
     "references/detection.md": 200,
+    "references/examples.md": 400,
 }
 
 
