@@ -11,7 +11,7 @@ description: |
   parallelisms, and filler phrases.
 license: MIT
 metadata:
-  version: "2.12.0"
+  version: "2.12.1"
 ---
 
 # Humanizer: Remove AI Writing Patterns
@@ -48,7 +48,7 @@ Read the file you need for the task in front of you; you do not have to read all
 - **`references/seo-preservation.md`** — hard constraints for keeping marketing content's keywords, headings, links, images, and CTA intact. Read this in marketing mode.
 - **`references/voice.md`** — voice calibration from a writing sample and when to add personality. Read this when a sample or brand voice is provided, or the content wants a human voice.
 - **`references/detection.md`** — what NOT to flag (false positives) and signs of real human writing to preserve. Consult this before deciding a passage is a tell, so you don't over-edit. Look for clusters of tells, not isolated ones.
-- **`references/examples.md`** — standalone worked before/after examples of real rewrites (original text and the preferred revision). Consult this for concrete models of the target voice and rewrite style. Borrow the editing style, not the facts; the examples carry brand-specific positioning that must not be imported into other content.
+- **`references/examples.md`** — standalone worked before/after examples of real rewrites (original text and the preferred revision), some with the editor's reasoning. Consult this for concrete models of the target voice and rewrite style. Borrow the editing style, not the facts; the examples carry brand-specific positioning that must not be imported into other content.
 
 ## Invocation Modes
 
